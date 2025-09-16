@@ -1,0 +1,6 @@
+{
+  "name": "SEO & OG Image Assistant",
+  "description": "Provide a website URL to generate SEO-friendly titles, meta descriptions, and a stunning Open Graph (OG) image using Gemini.",
+  "requestFramePermissions": [],
+  "prompt": "웹사이트 링크를 입력 받아서, SEO/GEO에 맞는 사이트 설명과 디스크립션 문장을 추천해 주고, 나노 바나나를 이용해서, OG 이미지를 만들어 주고, 다운로드할 수 있게 해 준다."
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEO & OG Image Assistant</title>
+    <link rel="stylesheet" href="index.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.run/@google/genai"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>SEO & OG Image Assistant</h1>
+        <p>
+          Enter a website URL to generate SEO-friendly titles, descriptions, and
+          a stunning Open Graph image.
+        </p>
+      </header>
+
+      <form id="seo-form" aria-labelledby="form-heading">
+        <label for="url-input" class="sr-only">Website URL</label>
+        <input
+          type="url"
+          id="url-input"
+          placeholder="https://example.com"
+          required
+        />
+        <button type="submit">Generate</button>
+      </form>
+
+      <div id="loader" class="loader" style="display: none" role="status" aria-live="polite">
+        <span class="sr-only">Loading...</span>
+      </div>
+      <div
+        id="error-container"
+        class="error-message"
+        style="display: none"
+        role="alert"
+      ></div>
+
+      <section id="results" style="display: none">
+        <div class="result-card">
+          <h2>Recommendations</h2>
+
+          <div class="result-item">
+            <h3>Title</h3>
+            <p id="seo-title"></p>
+            <button id="copy-title-btn" class="copy-btn">Copy Title</button>
+          </div>
+
+          <div class="result-item">
+            <h3>Description</h3>
+            <p id="seo-description"></p>
+            <button id="copy-description-btn" class="copy-btn">
+              Copy Description
+            </button>
+          </div>
+        </div>
+
+        <div class="result-card">
+          <h2>OG Image Preview</h2>
+          <div class="image-container">
+            <img
+              id="og-image"
+              alt="Generated Open Graph Image"
+              style="display: none"
+            />
+          </div>
+          <a id="download-link" download="og-image.png">
+            <button class="primary-action">Download Image</button>
+          </a>
+        </div>
+        
+        <div class="result-card">
+          <h2>Favicon Preview</h2>
+          <div class="image-container">
+            <img
+              id="favicon-image"
+              alt="Generated Favicon Image"
+              style="display: none"
+            />
+          </div>
+          <a id="download-favicon-link" download="favicon.png">
+            <button class="primary-action">Download Favicon</button>
+          </a>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
